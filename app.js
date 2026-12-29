@@ -25,7 +25,7 @@
     return `<div class="heading"><div><div class="vol">卷${vols[page]}</div><h1>${pages[page]}</h1><p>${summary}</p></div>${aside}</div>`;
   }
   function filters(title,key,options,selected){
-    return `<div class="filter-row"><b>${title}</b><div>${list(["",...options],v=>`<button data-filter="${key}" data-value="${v}" aria-pressed="${v===selected}" ${roots.includes(v)?`data-el="${v}"`:""}>${v||"全部"}</button>`)}</div></div>`;
+    return `<div class="filter-row" role="group" aria-label="${title}"><b>${title}</b><div>${list(["",...options],v=>`<button data-filter="${key}" data-value="${v}" aria-pressed="${v===selected}" ${roots.includes(v)?`data-el="${v}"`:""}>${v||"全部"}</button>`)}</div></div>`;
   }
   const withChoices=(choices,val)=>choices.includes(val)?val:"";
   function toolbar(text,active){
@@ -49,11 +49,87 @@
       `<div class="grid">${list(matches,creatureCard)}</div>`;
   }
   function crumb(page,title){
-    return `<div class="crumb">${link(url(page),`← ${pages[page]}`)}<span>/</span>${title}${share}</div>`;
+    const opts=page==="skills"?catalogParams(current().q):{};
+    delete opts.id;
+    return `<div class="crumb">${link(url(page,opts),`← ${pages[page]}`)}<span>/</span>${title}${share}</div>`;
+  }
+  const purposes=["攻击","防御","辅助","控制"];
+  const effects=["增益","减益","状态","反制","回复","场地"];
+  const details=["震","免震","反伤","削护","穿护","改向","闪避","回灵","转灵","回血","净化","下合增伤","下合护","耗灵","闭脉","受缚","气弱","禁复","露隙","灼伤","起雾","散雾"];
+  const roleNote={
+    攻击:"主动伤敌或蓄力进攻，包含伤害为主的复合招式。",
+    防御:"替同伴接招、减少伤害或避开指定攻击。",
+    辅助:"恢复资源、协助施法、解除不利效果或为搭档创造机会。",
+    控制:"打断凝神、限制行动或削弱对方下一合的攻势。"
+  };
+  const fxNote={
+    增益:"直接获得护、免震或强化效果",减益:"给敌人施加不利效果或削弱资源",
+    状态:"给个体留下跨合效果",反制:"预判敌方动作，拦截、反击或触发额外收益",
+    回复:"补充气血或灵力",场地:"改变场上的雾等共享环境"
+  };
+  const chosenEffects=q=>effects.filter(f=>q.getAll("fx").flatMap(v=>v.split(",")).includes(f));
+  const skillsInOrder=(()=>{
+    const groups=purposes.map(role=>skills.filter(s=>s.role===role));
+    const showcase=["atk-bluff","def-mirror","sup-unison","ctl-seal","atk-hunt","sup-chase","ctl-split","def-dash","sup-mist","atk-undertow","def-ferry","blade"];
+    const sequence=Array.from({length:Math.max(...groups.map(g=>g.length))},(_,n)=>groups.map(g=>g[n])).flat().filter(Boolean);
+    return [...showcase.map(id=>skills.find(s=>s.id===id)).filter(Boolean),...sequence.filter(s=>!showcase.includes(s.id))];
+  })();
+  function roleFilters(choices,active){
+    return `<div class="filter-row roles" role="group" aria-label="技能种类"><b>技能种类</b><div>${list(["",...purposes],r=>
+      `<button data-filter="role" data-value="${r}" aria-pressed="${active===r}">${r||"全部"}<small>${choices.filter(s=>!r||s.role===r).length}</small></button>`)}</div></div>`;
+  }
+  function effectFilters(active){
+    return `<div class="filter-row effects" role="group" aria-label="效果标签，可多选，需同时满足"><b>效果标签</b><div>${list(["",...effects],fx=>
+      `<button data-filter="fx" data-value="${fx}" title="${fxNote[fx]||"不限效果"}" aria-pressed="${fx?active.includes(fx):!active.length}">${fx||"全部"}</button>`)}</div><small>多选取交集</small></div>`;
+  }
+  function catalogParams(q){
+    const params=Object.fromEntries(q);
+    if(q.has("fx"))params.fx=chosenEffects(q).join(",");
+    return params;
+  }
+  function fromCatalog(){
+    const {page,q}=current();
+    if(page==="skills"&&!q.has("id"))return catalogParams(q);
+    return {};
+  }
+  function relatedEffects(s){
+    return `<div class="related">${link(url("skills",{role:s.role}),s.role,"role-link")}${list(s.fx,fx=>link(url("skills",{fx}),fx,"effect-link"))}${list(s.tags.filter(t=>details.includes(t)),tag=>link(url("skills",{tag}),tag,"effect-link"))}</div>`;
   }
   function skillCard(s){
-    return link(url("skills",{id:s.id}),`<div class="skill-name"><h3>${s.name}</h3><b class="cost">${s.cost} 灵</b></div>
-      <div class="micro"><span data-el="${s.root}">${s.root?s.root+"灵根":"普通"}</span> · ${s.category} · ${s.type}${s.body.length?" · "+s.body.join("或"):""}</div><p>${s.effect}</p>`,"card skill-card");
+    const back=fromCatalog();
+    return link(url("skills",{...back,id:s.id}),`<div class="skill-name"><h3>${s.name}</h3><b class="cost">${s.cost} 灵</b></div>
+      <div class="micro"><b class="role" data-role="${s.role}">${s.role}</b><span data-el="${s.root}">${s.root?s.root+"灵根":"普通"}</span><span>${s.category}</span><span>${s.type}</span></div>
+      <p>${s.effect}</p>
+      <div class="bottom-line">${list([...s.fx,...s.tags.filter(t=>details.includes(t)).slice(0,Math.max(0,3-s.fx.length))],fx=>`<span>${fx}</span>`)}<small>${s.body.length?"需"+s.body.join("或"):s.category==="常备"?"固定动作":"身体不限"}</small></div>`,"card skill-card");
+  }
+  function moves(params){
+    const classes=["常备","通用","体技","五行","合技"],elements=["普通",...roots];
+    const kind=withChoices(classes,params.get("kind")),root=withChoices(elements,params.get("root")==="normal"?"普通":params.get("root"));
+    const owner=beasts.find(p=>p.id===params.get("for"));
+    const role=withChoices(purposes,params.get("role")),fx=chosenEffects(params),tag=withChoices(details,params.get("tag"));
+    const pool=skillsInOrder.filter(s=>(params.get("include")!=="optional"||s.category!=="常备")&&(!kind||s.category===kind)&&(!root||root===(s.root||"普通"))&&(!owner||available(owner,s))&&(!tag||s.tags.includes(tag))&&fx.every(f=>s.fx.includes(f)));
+    const results=pool.filter(s=>!role||role===s.role);
+    const normal=skills.filter(s=>!s.root).length;
+    const pageSize=18,lastPage=Math.max(1,Math.ceil(results.length/pageSize));
+    const n=Math.min(lastPage,Math.max(1,parseInt(params.get("p"),10)||1));
+    const opts=catalogParams(params);
+    const turn=i=>url("skills",{...opts,p:i===1?"":i});
+    const pager=lastPage===1?"":`<nav class="page-turn" aria-label="招谱翻页">
+      ${n>1?link(turn(n-1),"上一页","turn-btn"):""}
+      <div>${list(Array.from({length:lastPage},(_,k)=>k+1).filter(i=>i===1||i===lastPage||Math.abs(i-n)<2),(i,k,nums)=>`${k&&nums[k-1]<i-1?"<span>…</span>":""}${link(turn(i),i,"page-index",i===n)}`)}</div>
+      ${n<lastPage?link(turn(n+1),"下一页","turn-btn"):""}</nav>`;
+    const explain=[roleNote[role],...fx.map(v=>v+" · "+fxNote[v]+"。")].filter(Boolean);
+    const selected=kind||root||owner||role||fx.length||tag||params.get("include")==="optional";
+    if(params.get("include")==="optional")explain.push("只看可选招式。");
+    return heading("skills",`共 ${skills.length} 招，普通 ${normal} 招不限灵根，五行 ${skills.length-normal} 招。`,
+      `<div class="skill-selects"><label class="select-label">按灵兽查招<select id="owner"><option value="">全部灵兽</option>${list(beasts,p=>`<option value="${p.id}" ${owner===p?"selected":""}>${p.name} · ${p.key}</option>`)}</select></label>
+        <label class="select-label">细分效果<select id="tag"><option value="">全部效果</option>${list(details,t=>`<option ${tag===t?"selected":""}>${t}</option>`)}</select></label></div>`)+
+      `<div class="filters skill-filters">${roleFilters(pool,role)}${effectFilters(fx)}${filters("属性","root",elements,root)}${filters("习得类别","kind",classes,kind)}</div>`+
+      (explain.length?`<div class="guide">${explain.join(" ")}</div>`:"")+
+      `<div class="result-bar"><span aria-live="polite">${owner?owner.name+"可学":"筛选结果"} <strong>${results.length}</strong> 招${lastPage>1?"　·　第 "+n+" / "+lastPage+" 页":""}</span>
+        <div class="tools">${selected?'<button data-clear class="text-link">清除筛选</button>':""}${share}</div></div>`+
+      (results.length?`<div class="grid">${list(results.slice((n-1)*pageSize,n*pageSize),skillCard)}</div>${pager}`:
+      `<div class="empty">没有同时满足这些条件的招式。<button data-clear class="text-link">查看全部招式</button></div>`);
   }
   function beastPage(p){
     const all=skills.filter(s=>available(p,s)),selectable=all.filter(s=>s.category!=="常备");
@@ -74,22 +150,10 @@
       <div class="siblings"><b>同族灵根</b>${list(others,x=>link(url("beasts",{id:x.id}),`<span data-el="${x.root}">${x.root}</span> ${x.name}`,"switch",x.id===p.id))}</div>
       ${subhead(p.root+"灵根招式",selectable.filter(s=>s.root).length,"<span>与普通招式合选 4 招</span>")}
       <div class="grid">${list(selectable.filter(s=>s.root),skillCard)}</div>
-      ${subhead("普通招式",selectable.filter(s=>!s.root).length,"<span>不限灵根</span>")}
-      <div class="grid">${list(selectable.filter(s=>!s.root),skillCard)}</div>
+      ${subhead("普通招式",selectable.filter(s=>!s.root).length,link(url("skills",{for:p.id,root:"normal"}),"按种类和效果筛选 →","text-link"))}
+      <div class="role-grid">${list(purposes,role=>link(url("skills",{for:p.id,role,root:"normal",include:"optional"}),`<div class="skill-name"><h3>${role}</h3><b class="cost">${selectable.filter(s=>!s.root&&s.role===role).length} 招</b></div><p>${roleNote[role]}</p>`,"card role-card"))}</div>
       ${subhead("常备动作",3,"<span>不占自选位</span>")}
       <div class="grid">${list(all.filter(s=>s.category==="常备"),skillCard)}</div>`;
-  }
-  function moves(params){
-    const classes=["常备","通用","体技","五行","合技"],elements=["普通",...roots];
-    const kind=withChoices(classes,params.get("kind")),root=withChoices(elements,params.get("root")==="normal"?"普通":params.get("root"));
-    const owner=beasts.find(p=>p.id===params.get("for"));
-    const results=skills.filter(s=>(!kind||s.category===kind)&&(!root||root===(s.root||"普通"))&&(!owner||available(owner,s)));
-    const normal=skills.filter(s=>!s.root).length;
-    return heading("skills",`${normal} 招普通招式不限灵根，${skills.length-normal} 招需要对应灵根。体技还需满足身体条件。`,
-      `<label class="select-label">按灵兽查招<select id="owner"><option value="">全部灵兽</option>${list(beasts,p=>`<option value="${p.id}" ${owner===p?"selected":""}>${p.name} · ${p.key}</option>`)}</select></label>`)+
-      `<div class="filters">${filters("属性","root",elements,root)}${filters("类别","kind",classes,kind)}</div>`+
-      toolbar(`找到 <strong>${results.length}</strong> 个动作与招式${owner?`　·　${owner.name}可学`:""}`,kind||root||owner)+
-      (results.length?`<div class="grid">${list(results,skillCard)}</div>`:`<div class="empty">这个组合下没有招式。<button data-clear class="text-link">查看全部招式</button></div>`);
   }
   function skillPage(s){
     const fits=beasts.filter(p=>available(p,s));
@@ -98,7 +162,7 @@
       <section class="identity">
         <div class="over">${s.root?s.root+"灵根":"普通"}　·　${s.category}　·　${s.type}</div>
         <h1>${s.name}</h1><div class="body-line">耗灵 ${s.cost}　/　${s.root?s.root+"灵根":"灵根不限"}</div>
-        <p>${s.effect}</p>${labels(s.tags)}
+        <p>${s.effect}</p>${labels(s.tags.filter(t=>!details.includes(t)))}${relatedEffects(s)}
       </section>
       <section class="loadout">
         <div class="over">学习条件</div>
@@ -188,13 +252,19 @@
   });
   function filter(key,v){
     const {page,q}=current();
+    q.delete("p");
+    if(key==="kind"||key==="for")q.delete("include");
+    if(key==="fx"&&v){
+      const chosen=chosenEffects(q);
+      v=(chosen.includes(v)?chosen.filter(x=>x!==v):[...chosen,v]).join(",");
+    }
     if(v)q.set(key,v);else q.delete(key);
     q.set("page",page);
     go("?"+q.toString(),true);
   }
   const finder=[
     ...beasts.map(p=>({name:p.name,kind:"灵兽",sub:p.key+" · "+p.style,to:url("beasts",{id:p.id}),text:[p.root+"灵根",p.spec.name+"族",p.spec.body,p.kit,p.text].join(" ")})),
-    ...skills.map(s=>({name:s.name,kind:"招式",sub:(s.root?s.root+"灵根":"普通")+" · "+s.category+" · "+s.type,to:url("skills",{id:s.id}),text:[s.root?s.root+"属性":"普通技能 普通招式 不限灵根",s.body,s.tags,s.effect,s.tip].join(" ")})),
+    ...skills.map(s=>({name:s.name,kind:"招式",sub:s.role+" · "+(s.root?s.root+"灵根":"普通")+" · "+s.type,to:url("skills",{id:s.id}),text:[s.root?s.root+"属性":"普通技能 普通招式 不限灵根",s.category,s.body,s.fx,s.tags,s.effect,s.tip,...(s.modes||[]).map(m=>m.effect)].join(" ")})),
     ...sections.flatMap(s=>s.entries.map(e=>({name:e.title,kind:"斗法",sub:s.title,to:url("rules",{id:s.id}),text:e.text}))),
     ...rounds.map((r,i)=>({name:`第${numerals[i]}合`,kind:"推演",sub:"七合推演",to:url("rounds",{n:i+1}),text:r.a+r.b+r.why+r.alt}))
   ];
@@ -204,7 +274,7 @@
       .filter(({x})=>terms.every(k=>[x.name,x.kind,x.sub,x.text].some(field=>field.includes(k))))
       .sort((a,b)=>b.score-a.score);
     $("#matches").innerHTML=terms.length?`<div class="search-label">匹配 ${found.length} 条</div>`+(found.length?list(found,({x})=>link(x.to,`<small>${x.kind}</small><b>${x.name}</b><span>${x.sub}</span>`,"match")):`<p class="empty">没有找到条目，试试「掩护」或「火狼」。</p>`):
-      `<div class="search-label">试试这些关键词</div><div class="chips">${list(["火狼","金鹰","悬刃诀","布刃","震","回灵","五行"],k=>`<button data-key="${k}" class="chip">${k}</button>`)}</div>`;
+      `<div class="search-label">试试这些关键词</div><div class="chips">${list(["普通 控制","辅助 回复","增益 状态","封穴","反制","火狼","悬刃诀"],k=>`<button data-key="${k}" class="chip">${k}</button>`)}</div>`;
     $("#matches").scrollTop=0;
   }
   function openSearch(){query.value="";lookup();search.showModal();query.focus()}
@@ -236,7 +306,7 @@
     $("#notice").textContent="链接已复制";
     clearTimeout(timer);timer=setTimeout(()=>$("#notice").textContent="",1800);
   }
-  book.addEventListener("change",e=>{if(e.target.id==="owner")filter("for",e.target.value)});
+  book.addEventListener("change",e=>{if(e.target.id==="owner")filter("for",e.target.value);else if(e.target.id==="tag")filter("tag",e.target.value)});
   document.addEventListener("click",e=>{
     const node=e.target.closest("button,a");if(!node)return;
     if(node.matches("[data-route]")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
