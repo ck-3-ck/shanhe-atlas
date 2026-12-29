@@ -53,7 +53,7 @@
   }
   function skillCard(s){
     return link(url("skills",{id:s.id}),`<div class="skill-name"><h3>${s.name}</h3><b class="cost">${s.cost} 灵</b></div>
-      <div class="micro"><span data-el="${s.root}">${s.root?s.root+"灵根":s.category}</span> · ${s.type}${s.body.length?" · "+s.body.join("或"):""}</div><p>${s.effect}</p>`,"card skill-card");
+      <div class="micro"><span data-el="${s.root}">${s.root?s.root+"灵根":"普通"}</span> · ${s.category} · ${s.type}${s.body.length?" · "+s.body.join("或"):""}</div><p>${s.effect}</p>`,"card skill-card");
   }
   function beastPage(p){
     const all=skills.filter(s=>available(p,s)),selectable=all.filter(s=>s.category!=="常备");
@@ -72,19 +72,22 @@
         </section>
       </article>
       <div class="siblings"><b>同族灵根</b>${list(others,x=>link(url("beasts",{id:x.id}),`<span data-el="${x.root}">${x.root}</span> ${x.name}`,"switch",x.id===p.id))}</div>
-      ${subhead("可选招式",selectable.length,"<span>任选 4 招出战</span>")}
-      <div class="grid">${list(selectable,skillCard)}</div>
+      ${subhead(p.root+"灵根招式",selectable.filter(s=>s.root).length,"<span>与普通招式合选 4 招</span>")}
+      <div class="grid">${list(selectable.filter(s=>s.root),skillCard)}</div>
+      ${subhead("普通招式",selectable.filter(s=>!s.root).length,"<span>不限灵根</span>")}
+      <div class="grid">${list(selectable.filter(s=>!s.root),skillCard)}</div>
       ${subhead("常备动作",3,"<span>不占自选位</span>")}
       <div class="grid">${list(all.filter(s=>s.category==="常备"),skillCard)}</div>`;
   }
   function moves(params){
-    const classes=["常备","通用","体技","五行","合技"],elements=["不限",...roots];
-    const kind=withChoices(classes,params.get("kind")),root=withChoices(elements,params.get("root"));
+    const classes=["常备","通用","体技","五行","合技"],elements=["普通",...roots];
+    const kind=withChoices(classes,params.get("kind")),root=withChoices(elements,params.get("root")==="normal"?"普通":params.get("root"));
     const owner=beasts.find(p=>p.id===params.get("for"));
-    const results=skills.filter(s=>(!kind||s.category===kind)&&(!root||root===(s.root||"不限"))&&(!owner||available(owner,s)));
-    return heading("skills","人兽共用一套招谱。查阅耗灵、拆招方法，以及哪些灵兽具备学习条件。",
+    const results=skills.filter(s=>(!kind||s.category===kind)&&(!root||root===(s.root||"普通"))&&(!owner||available(owner,s)));
+    const normal=skills.filter(s=>!s.root).length;
+    return heading("skills",`${normal} 招普通招式不限灵根，${skills.length-normal} 招需要对应灵根。体技还需满足身体条件。`,
       `<label class="select-label">按灵兽查招<select id="owner"><option value="">全部灵兽</option>${list(beasts,p=>`<option value="${p.id}" ${owner===p?"selected":""}>${p.name} · ${p.key}</option>`)}</select></label>`)+
-      `<div class="filters">${filters("类别","kind",classes,kind)}${filters("所需灵根","root",elements,root)}</div>`+
+      `<div class="filters">${filters("属性","root",elements,root)}${filters("类别","kind",classes,kind)}</div>`+
       toolbar(`找到 <strong>${results.length}</strong> 个动作与招式${owner?`　·　${owner.name}可学`:""}`,kind||root||owner)+
       (results.length?`<div class="grid">${list(results,skillCard)}</div>`:`<div class="empty">这个组合下没有招式。<button data-clear class="text-link">查看全部招式</button></div>`);
   }
@@ -93,7 +96,7 @@
     const human=(!s.body.length||s.body.some(b=>["持刃","灵巧"].includes(b)));
     return crumb("skills",s.name)+`<article class="profile">
       <section class="identity">
-        <div class="over">${s.category}　·　${s.type}</div>
+        <div class="over">${s.root?s.root+"灵根":"普通"}　·　${s.category}　·　${s.type}</div>
         <h1>${s.name}</h1><div class="body-line">耗灵 ${s.cost}　/　${s.root?s.root+"灵根":"灵根不限"}</div>
         <p>${s.effect}</p>${labels(s.tags)}
       </section>
@@ -191,7 +194,7 @@
   }
   const finder=[
     ...beasts.map(p=>({name:p.name,kind:"灵兽",sub:p.key+" · "+p.style,to:url("beasts",{id:p.id}),text:[p.root+"灵根",p.spec.name+"族",p.spec.body,p.kit,p.text].join(" ")})),
-    ...skills.map(s=>({name:s.name,kind:"招式",sub:s.category+" · "+s.type+(s.root?" · "+s.root+"灵根":""),to:url("skills",{id:s.id}),text:[s.body,s.tags,s.effect,s.tip].join(" ")})),
+    ...skills.map(s=>({name:s.name,kind:"招式",sub:(s.root?s.root+"灵根":"普通")+" · "+s.category+" · "+s.type,to:url("skills",{id:s.id}),text:[s.root?s.root+"属性":"普通技能 普通招式 不限灵根",s.body,s.tags,s.effect,s.tip].join(" ")})),
     ...sections.flatMap(s=>s.entries.map(e=>({name:e.title,kind:"斗法",sub:s.title,to:url("rules",{id:s.id}),text:e.text}))),
     ...rounds.map((r,i)=>({name:`第${numerals[i]}合`,kind:"推演",sub:"七合推演",to:url("rounds",{n:i+1}),text:r.a+r.b+r.why+r.alt}))
   ];
