@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="山河同息文字图鉴，查阅六族五行灵兽、通用招式与同步斗法规则，逐合复盘人兽配合。">
+  <title>山河同息 · 灵兽图鉴</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="profiles.js"></script>
+  <script defer src="battle.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="brand" href="?page=beasts" data-route><span class="chop" aria-hidden="true">契</span>山河同息</a>
+      <nav aria-label="图鉴分卷">
+        <a data-nav="beasts" href="?page=beasts" data-route>灵兽图鉴</a>
+        <a data-nav="skills" href="?page=skills" data-route>招式图鉴</a>
+        <a data-nav="rules" href="?page=rules" data-route>斗法手册</a>
+        <a data-nav="rounds" href="?page=rounds" data-route>七合推演</a>
+      </nav>
+      <button id="find" aria-haspopup="dialog"><span>搜索图鉴</span><kbd>/</kbd></button>
+    </div>
+  </header>
+  <main class="wrap" id="book" tabindex="-1"><noscript>请启用 JavaScript 以查阅和筛选图鉴。</noscript></main>
+  <footer class="wrap"><span>山河同息　·　文字图鉴</span><span>试玩设定　初版</span><a href="#book" id="up">回到卷首 ↑</a></footer>
+  <dialog id="search" aria-label="检索图鉴">
+    <div class="search-top">
+      <input id="query" type="search" placeholder="查灵兽、招式或斗法规则" autocomplete="off" aria-label="搜索关键词">
+      <button id="dismiss">关闭</button>
+    </div>
+    <div id="matches"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
