@@ -8,8 +8,8 @@
   const attackKey=m=>Object.keys(attackKinds).find(k=>attackKinds[k]===m.action);
   const {sections,fighters,rounds}=window.DUEL;
   const byName=new Map(catalog.map(s=>[s.name,s]));
-  const pages={beasts:"灵兽图鉴",stats:"种族值",skills:"招式图鉴",rules:"斗法手册",rounds:"七合推演"};
-  const vols={beasts:"一",stats:"二",skills:"三",rules:"四",rounds:"五"};
+  const pages={beasts:"灵兽图鉴",stats:"种族值",skills:"招式图鉴",rules:"斗法手册",rounds:"七合推演",sim:"战斗模拟器"};
+  const vols={beasts:"一",stats:"二",skills:"三",rules:"四",rounds:"五",sim:"六"};
   const $=sel=>document.querySelector(sel);
   const book=$("#book"),search=$("#search"),query=$("#query");
   const bySpecies=new Map(species.map(spec=>[spec,roots.map((root,i)=>{
@@ -278,7 +278,7 @@
   function rules(params){
     const section=sections.find(s=>s.id===params.get("id"))||sections[0];
     return heading("rules","一人一兽，各定一招。双方同时亮招，按招式效果结算这一合。",
-        link(url("rounds"),"看七合推演 →","solid"))+
+        `<div class="sim-tools">${link(url("rounds"),"看七合推演","text-link")}${link(url("sim"),"进入战斗模拟器 →","solid")}</div>`)+
       `<div class="manual"><aside aria-label="手册目录">${list(sections,(s,i)=>link(url("rules",{id:s.id}),`<small>${serial(i+1)}</small>${s.title}`,"",s===section))}</aside>
       <article class="chapter"><div class="chapter-top"><h2>${section.title}</h2>${share}</div><p class="abstract">${section.summary}</p>
       ${list(section.entries,e=>`<section><h3>${e.title}</h3><p>${annotate(e.text)}</p></section>`)}
@@ -292,7 +292,7 @@
     const n=Number(params.get("n")),index=(Number.isInteger(n)&&n>=1&&n<=7?n:1)-1;
     const r=rounds[index],prev=index?rounds[index-1].state:fighters.map(f=>[f.hp,f.mp]);
     const delta=(v,v0)=>v===v0?'':`<small class="${v<v0?'loss':'gain'}">${v<v0?'':'+'}${v-v0}</small>`;
-    return heading("rounds","照着一场对局，逐合看清掩护、夺引与吐纳的得失。",share)+
+    return heading("rounds","照着一场对局，逐合看清掩护、夺引与吐纳的得失。",`<div class="sim-tools">${share}${link(url("sim"),"自己试一局 →","solid")}</div>`)+
       `<div class="tabs" aria-label="选择回合">${list(rounds,(_,i)=>link(url("rounds",{n:i+1}),`<span>第</span>${numerals[i]}<span>合</span>`,"switch",index===i))}</div>
       <div class="replay">
         <article>
@@ -332,6 +332,7 @@
     if(page==="stats")content=statsPage(q);
     if(page==="rules")content=rules(q);
     if(page==="rounds")content=replay(q);
+    if(page==="sim")content=window.SIMULATOR.view();
     book.innerHTML=content;
     document.title=((page==="beasts"||page==="skills")&&item?item.name+" · ":"")+pages[page]+" · 山河同息";
   }
@@ -370,6 +371,7 @@
     go("?"+q.toString(),true);
   }
   const finder=[
+    {name:"战斗模拟器",kind:"斗法",sub:"自由配阵 · 双方手动操控",to:url("sim"),text:"对战 模拟器 测试 武器 配招 实战 回合 战报"},
     {name:"种族值",kind:"对比",sub:"六项排行 · 单招试算",to:url("stats"),text:"气血 物攻 物防 术攻 术防 身法 速度 排名 比较"},
     ...species.map(s=>({name:s.name,kind:"种族",sub:s.place+" · "+s.style,to:url("beasts",{family:s.name}),text:[s.name+"族",s.body,s.note,s.summary,"种族值",total(s)].join(" ")})),
     ...beasts.map(p=>({name:p.name,kind:"灵兽",sub:p.key+" · "+p.style,to:url("beasts",{id:p.id}),text:[p.root+"灵根",p.spec.name+"族",p.spec.place,p.spec.body,p.kit,p.text].join(" ")})),
@@ -402,6 +404,7 @@
   };
   document.addEventListener("keydown",e=>{
     if(e.isComposing)return;
+    if(document.querySelector("#sim-dialog[open]"))return;
     if(!search.open&&(e.key==="/"||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"))){e.preventDefault();openSearch()}
     else if(search.open&&e.target.matches(".match")&&["ArrowUp","ArrowDown"].includes(e.key)){
       e.preventDefault();

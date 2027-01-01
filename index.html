@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
-  <meta name="description" content="山河同息文字图鉴，查阅36族180只灵兽，比较六项种族值、按物理攻击与术法攻击查招、试算伤害，逐合复盘人兽配合。">
+  <meta name="description" content="山河同息文字图鉴，查阅36族180只灵兽，比较六项种族值、按物理攻击与术法攻击查招、试算伤害，手动为双方配阵并逐合模拟战斗。">
   <title>山河同息 · 灵兽图鉴</title>
   <link rel="stylesheet" href="style.css?v=6">
   <script defer src="data.js?v=6"></script>
@@ -14,8 +14,11 @@
   <script defer src="control.js?v=6"></script>
   <script defer src="profiles.js?v=6"></script>
   <script defer src="battle.js?v=6"></script>
-  <script defer src="traits.js?v=6"></script>
-  <script defer src="app.js?v=6"></script>
+  <script defer src="traits.js?v=7"></script>
+  <link rel="stylesheet" href="simulator.css?v=7">
+  <script defer src="combat.js?v=7"></script>
+  <script defer src="simulator.js?v=7"></script>
+  <script defer src="app.js?v=7"></script>
 </head>
 <body>
   <header class="mast">
@@ -27,6 +30,7 @@
         <a data-nav="skills" href="?page=skills" data-route>招式图鉴</a>
         <a data-nav="rules" href="?page=rules" data-route>斗法手册</a>
         <a data-nav="rounds" href="?page=rounds" data-route>七合推演</a>
+        <a data-nav="sim" href="?page=sim" data-route>战斗模拟器</a>
       </nav>
       <button id="find" aria-haspopup="dialog"><span>搜索图鉴</span><kbd>/</kbd></button>
     </div>

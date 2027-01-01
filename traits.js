@@ -15,10 +15,13 @@
     {name:"夹攻",note:"只算这一击，假定搭档未命中同一人。"}
   ];
   const defenses=["直受","守势","掩护"];
+  function impact(a,b,action,power){
+    const i=action==="物理攻击"?1:3;
+    return {raw:Math.round(power*a[i]/b[i+1]),attack:a[i],defense:b[i+1],i};
+  }
   function hit(attacker,target,skill,defense="直受"){
-    const i=skill.action==="物理攻击"?1:3;
     const a=panel(attacker),b=panel(target);
-    const raw=Math.round(skill.power*a[i]/b[i+1]);
+    const {raw,i}=impact(a,b,skill.action,skill.power);
     const block=defense==="守势"?45:defense==="掩护"?30:0;
     const speed=defense==="掩护"&&b[5]-a[5]>=30?15:0;
     const damage=Math.min(b[0],Math.max(0,raw-block-speed));
@@ -91,5 +94,5 @@
       ${table(params,left,right)}`;
     };
   }
-  window.TRAITS={labels,total,health,hero,panel,hit,createView};
+  window.TRAITS={labels,total,health,hero,panel,impact,hit,createView};
 })();
