@@ -268,7 +268,7 @@ body:has(dialog[open]){overflow:hidden}
   .filter-row{gap:8px}
   .filter-row b{font-size:13px;width:52px;letter-spacing:0}
   .filter-row>div{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
-  .filter-row>div:has([data-value="常备"]){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .filter-row>div:has([data-value="常备"]){grid-template-columns:repeat(7,minmax(0,1fr))}
   .filter-row button{min-width:0;padding:0;font-size:13px;line-height:36px}
   .grid{grid-template-columns:1fr;gap:13px}
   .result-bar{margin:14px 0 12px}
@@ -482,4 +482,66 @@ body:has(dialog[open]){overflow:hidden}
   .rank th button{font-size:11px}
   .compare-side select{font-size:15px}
   .trait-panels~.subhead>span{max-width:9em}
+}
+
+/* 攻击类型与实战面板 */
+.skill-filters .attack button{min-width:112px}
+.skill-filters .attack button:first-child{min-width:96px}
+.move-line,.battle-strip,.preview-title,.forecast{display:flex;align-items:center;flex-wrap:wrap}
+.move-line{gap:6px 14px}
+.skill-card .move-line{font-size:14px;min-height:30px;color:var(--pine)}
+.skill-card .attack-type{font-weight:600}
+.skill-card [data-attack="physical"]{color:#963e28}
+.skill-card [data-attack="arcane"]{color:#29587c}
+.skill-card .delivery{color:var(--muted);font-size:13px;margin-left:auto}
+.skill-card .micro{margin-top:0}
+.skill-card p{margin-top:0}
+.power b{font:600 18px Georgia,var(--serif)}
+.kit-grid a>span small{display:block;font-size:12px}
+.kit-grid a>small{white-space:nowrap}
+.battle-strip{gap:8px 24px;padding:15px 0;color:var(--body);border-bottom:1px solid var(--edge);font-size:14px}
+.battle-strip b{color:var(--pine)}
+.battle-strip a:first-of-type{margin-left:auto}
+.chapter .battle-strip{border:0;justify-content:start}
+.chapter .battle-strip a{margin:0}
+.preview{background:var(--card);border:1px solid var(--rule);border-radius:7px;padding:24px 32px;margin-top:20px}
+.preview-title{justify-content:space-between;gap:8px}
+.preview-title h2{font-size:22px}
+.preview-body{display:grid;grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr) 2.8fr;gap:18px;align-items:end;margin-block:16px 12px}
+.preview label,.preview p{font-size:14px;color:var(--muted)}
+.preview select{min-width:0;width:100%;margin-top:5px;display:block;font-size:16px;color:var(--ink)}
+.preview .aim{align-self:center;color:var(--pine);padding-top:24px}
+.forecast{padding:14px 22px;gap:5px 18px;border-radius:5px;background:var(--wash);color:var(--deep);font-size:14px;align-self:stretch}
+.forecast b{font:700 22px var(--serif)}
+.forecast span:last-child{margin-left:auto}
+.mode-grid:has(>section:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:880px){
+  .preview-body{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
+  .forecast{grid-column:1/-1;min-width:0}
+  .battle-strip a:first-of-type{margin-left:0}
+}
+@media(max-width:660px){
+  .skill-filters .filter-row.attack>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .skill-filters .attack button,.skill-filters .attack button:first-child{min-width:0;font-size:13px;line-height:28px}
+  .attack small{display:inline;margin-left:5px}
+  .skill-card .move-line{margin:5px 0}
+  .skill-card p{margin-top:7px}
+  .preview{padding:18px;margin-top:14px}
+  .preview-title h2{font-size:19px}
+  .preview select{padding:8px}
+  .preview label,.preview p,.forecast{font-size:13px}
+  .forecast{padding:13px;display:grid;grid-template-columns:1fr auto;gap:6px}
+  .forecast b{font-size:20px}
+  .forecast span:nth-child(2){grid-column:1/-1;grid-row:2}
+  .preview-body{gap:8px}
+  .mode-grid:has(>section:nth-child(2):last-child){grid-template-columns:1fr}
+  .battle-strip{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;gap:8px 6px}
+  .battle-strip>b{grid-column:1/-1}
+  .battle-strip a{grid-column:span 2}
+  .result-bar{flex-wrap:wrap;gap:8px}
+}
+@media(max-width:370px){
+  .skill-filters .attack button,.skill-filters .attack button:first-child{font-size:12px}
+  .attack small{display:block;margin:0;line-height:16px}
+  .battle-strip{font-size:12px}
 }

@@ -1,146 +1,170 @@
 window.ATLAS.skills.push(
   {
-    id: "atk-split", name: "分进", root: "", role: "攻击", fx: ["减益"],
-    category: "通用", body: [], type: "术", cost: 2, tags: ["单体", "分攻", "削护"],
-    effect: "对单个敌人造成2伤。若亮招时搭档也用了单体攻击，且两招原目标不同，本招接触时先削去最终目标3护。",
-    tip: "对手常用合守时，分开打能拆掉一边的护。要是只剩一名敌人，就换别招。"
+    id: "atk-split", name: "分进", category: "通用", body: [], root: "", cost: 2,
+    role: "攻击", action: "术法攻击", power: 45, type: "术",
+    fx: ["减益"], tags: ["单体","分攻","削护"],
+    effect: "单体术。己方两记单攻原目标不同，本招接触先削30护。",
+    tip: "亮招时和搭档分头进攻。即使对方掩护让两招落在同一人身上，仍可削护。"
   },
   {
-    id: "atk-listen", name: "听风辨位", root: "", role: "攻击", fx: [],
-    category: "通用", body: [], type: "术", cost: 3, tags: ["敌方全体", "借雾"],
-    effect: "敌方全体各受1伤。若准备时场上有雾，改为各受3伤。此招不会造雾。",
-    tip: "水火迎头相撞后，趁下一合出手。对方若也看准这阵雾，可以用振翼护住两边。"
+    id: "atk-listen", name: "听风辨位", category: "通用", body: [], root: "", cost: 3,
+    role: "攻击", action: "术法攻击", power: 30, type: "术",
+    fx: [], tags: ["敌方全体","借雾"],
+    effect: "范围术。开合有雾，威力提高50%。",
+    tip: "平时可用，有雾更强。不自行造雾。"
   },
   {
-    id: "atk-bluff", name: "问刃", root: "", role: "攻击", fx: ["反制"],
-    category: "通用", body: [], type: "术", cost: 2, tags: ["单体", "飞刃在场", "识虚招"],
-    effect: "对单个敌人造成2伤。若最终目标准备时持有飞刃，亮招时却没选发刃，改为5伤。",
-    tip: "对手爱把刃悬着吓人，便趁他拖延时动手。他若真发了刃，问刃可拦不住。"
+    id: "atk-bluff", name: "问刃", category: "通用", body: [], root: "", cost: 2,
+    role: "攻击", action: "术法攻击", power: 50, type: "术",
+    fx: ["反制"], tags: ["单体","飞刃在场","识虚招"],
+    effect: "单体术。最终目标开合持有飞刃却未亮出发刃，威力提高50%。",
+    tip: "这里仅指悬刃诀的飞刃，与持刃身体能力无关。"
   },
   {
-    id: "atk-escort", name: "护法掌", root: "", role: "攻击", fx: ["增益"],
-    category: "通用", body: [], type: "近身", cost: 2, tags: ["单体", "搭档凝神", "护"],
-    effect: "近身2伤。若亮招时搭档选了需要凝神的招式，立即给搭档3护。即使掌击被避开，护仍生效。",
-    tip: "搭档要布刃，你又想趁机打人，可以出这一掌。若怕快刺打断布刃，仍要靠掩护接走震。"
+    id: "atk-escort", name: "护法掌", category: "通用", body: [], root: "", cost: 2,
+    role: "攻击", action: "物理攻击", power: 30, type: "近身",
+    fx: ["增益","状态"], tags: ["下合护","搭档凝神","单体"],
+    effect: "近身。搭档亮出凝神式，它下合得45护。",
+    tip: "掌击落空也给护。当合要抗干扰可用定心。"
   },
   {
-    id: "atk-unseal", name: "裂阵", root: "", role: "攻击", fx: ["减益"],
-    category: "通用", body: [], type: "术", cost: 3, tags: ["敌方全体", "削护"],
-    effect: "敌方全体各受1伤。接触时先分别削去每名敌人2护，再结算双方的直接伤害。",
-    tip: "对方频繁合守时，可先拆掉两边的护，再让搭档挑一个追打。对方不设防时，这招伤害很低。"
+    id: "atk-unseal", name: "裂阵", category: "通用", body: [], root: "", cost: 3,
+    role: "攻击", action: "术法攻击", power: 30, type: "术",
+    fx: ["减益"], tags: ["敌方全体","削护"],
+    effect: "范围术，接触先各削15护。",
+    tip: "克制均匀铺护，对单一厚护不如裂爪。"
   },
   {
-    id: "atk-borrow", name: "借力打力", root: "", role: "攻击", fx: ["反制"],
-    category: "通用", body: [], type: "近身", cost: 2, tags: ["单体", "克高耗"],
-    effect: "近身2伤。若最终目标亮招时为自己的招式支付了至少3灵，改为5伤。该招后来中断也照算。",
-    tip: "你可以借敌人重斩的力道出掌，让搭档用快刺震断重斩。敌人改出低耗招，掌力也会落空大半。"
+    id: "atk-borrow", name: "借力打力", category: "通用", body: [], root: "", cost: 2,
+    role: "攻击", action: "物理攻击", power: 50, type: "近身",
+    fx: ["反制"], tags: ["单体","克高耗"],
+    effect: "近身。最终目标本合实付至少3灵，威力提高50%。",
+    tip: "折扣后的实际支出才算。猜高费招须先看对方余灵。"
   },
   {
-    id: "atk-empty", name: "尽倾", root: "", role: "攻击", fx: [],
-    category: "通用", body: [], type: "术", cost: 3, tags: ["单体", "耗尽灵力"],
-    effect: "对单个敌人造成3伤。若自己在准备时恰有3灵，改为5伤。",
-    tip: "花光最后3灵可以打出不怕震的重手。对手看得见你的余灵，可能已经准备好固守。"
+    id: "atk-empty", name: "尽倾", category: "通用", body: [], root: "", cost: 3,
+    role: "攻击", action: "术法攻击", power: 60, type: "术",
+    fx: [], tags: ["单体","耗尽灵力"],
+    effect: "单体术。付完本招后恰好0灵，威力提高50%。",
+    tip: "对手看得见灵力，能提前准备卸重。转灵稍后到账。"
   },
   {
-    id: "atk-repay", name: "还招", root: "", role: "攻击", fx: [],
-    category: "通用", body: [], type: "近身", cost: 2, tags: ["单体", "上合掩护"],
-    effect: "近身2伤。若上一合自己用掩护接走了最终目标打向搭档的攻击，改为5伤。上合接招时无须掉血。",
-    tip: "刚替搭档挡下快刺，可以转身追击出刺的人。对手若换人接掌，便可能避开这次加伤。"
+    id: "atk-repay", name: "还招", category: "通用", body: [], root: "", cost: 2,
+    role: "攻击", action: "物理攻击", power: 50, type: "近身",
+    fx: [], tags: ["单体","上合掩护"],
+    effect: "近身。上合自己替搭档接过最终目标打来的一击，威力提高50%。",
+    tip: "挡完没掉血也能还招，敌方改派另一人拦截能拆。"
   },
   {
-    id: "atk-neighbor", name: "殃及池鱼", root: "", role: "攻击", fx: [],
-    category: "通用", body: [], type: "术", cost: 2, tags: ["单体", "借灼伤", "转攻"],
-    effect: "对单个敌人造成2伤。若最终目标的搭档在准备时仍在场且带有灼伤，改为5伤。此招不施加灼伤。",
-    tip: "敌方灵兽已经着火，就转攻主人。若灵兽自己来掩护，原本的加伤条件也会跟着改变。"
+    id: "atk-neighbor", name: "殃及池鱼", category: "通用", body: [], root: "", cost: 2,
+    role: "攻击", action: "术法攻击", power: 50, type: "术",
+    fx: [], tags: ["单体","借灼伤","转攻"],
+    effect: "单体术。最终目标的搭档开合有灼伤，威力提高50%。",
+    tip: "让对方难以只护着火者。开合已记下旧火，洗尘只免后续灼伤。"
   },
   {
-    id: "atk-converge", name: "万流归一", root: "", role: "攻击", fx: [],
-    category: "通用", body: [], type: "术", cost: 4, tags: ["敌方全体", "残局"],
-    effect: "敌方全体各受2伤。若准备时敌方只有一名单位在场，改为对其造成6伤。始终按范围攻击结算。",
-    tip: "敌方灵兽在上一合退场后再用，劲力才会集中。若它本合才倒下，主人也只受2伤。"
+    id: "atk-converge", name: "万流归一", category: "通用", body: [], root: "", cost: 4,
+    role: "攻击", action: "术法攻击", power: 45, type: "术",
+    fx: [], tags: ["敌方全体","残局"],
+    effect: "范围术。开合仅余一敌，威力翻倍，仍按范围结算。",
+    tip: "不用单攻强化。对方有两人在场时不能指定把伤害集中。"
   },
   {
-    id: "atk-switch", name: "燕双飞", root: "", role: "攻击", fx: [],
-    category: "通用", body: [], type: "术", cost: 1, tags: ["单体", "上合目标", "换手"],
-    effect: "对单个敌人造成1伤。若自己上一合也亮出了单体攻击，且前后两合的原目标不同，本合改为3伤。",
-    tip: "上一合打人，这合便可打兽。对手若看出了规律，可以让你即将攻击的一方守势。"
+    id: "atk-switch", name: "燕双飞", category: "通用", body: [], root: "", cost: 1,
+    role: "攻击", action: "术法攻击", power: 30, type: "术",
+    fx: [], tags: ["单体","上合目标","换手"],
+    effect: "单体术。上合自己也选单攻且两合原目标不同，威力提高50%。",
+    tip: "对手只剩一人就不能轮换目标。"
   },
   {
-    id: "atk-shadow", name: "捉影", root: "", role: "攻击", fx: ["反制"],
-    category: "通用", body: [], type: "术", cost: 2, tags: ["单体", "克身法"],
-    effect: "对单个敌人造成2伤。若最终目标亮招时选择了身法，改为5伤。目标得到的护仍能抵挡伤害。",
-    tip: "对手准备用错步避开你的近身招时，改用捉影。雾中潜身虽属身法，却能拿到5护。"
+    id: "atk-shadow", name: "捉影", category: "通用", body: [], root: "", cost: 2,
+    role: "攻击", action: "术法攻击", power: 50, type: "术",
+    fx: ["反制"], tags: ["单体","克身法"],
+    effect: "单体术。应对身法，威力提高50%。",
+    tip: "术能越过错步，若被斜步避开，整击失效。"
   },
   {
-    id: "atk-sweep", name: "横扫千军", root: "", role: "攻击", fx: [],
-    category: "体技", body: ["持刃"], type: "近身", cost: 3, tags: ["敌方全体", "不可掩护"],
-    effect: "近身横扫敌方全体，各受2伤。每名敌人分别判定错步与反震壁。只剩一名敌人时仍为2伤。",
-    tip: "两名敌人都会中招，掩护接不走这一刀。若两人都开反震壁，你会吃到两次反伤。"
+    id: "atk-sweep", name: "横扫千军", category: "体技", body: ["持刃"], root: "", cost: 3,
+    role: "攻击", action: "物理攻击", power: 40, type: "近身",
+    fx: [], tags: ["敌方全体","不可掩护"],
+    effect: "近身范围，敌方各受一击。",
+    tip: "免凝神，但每人分别判断错步和反伤。单挑效益低。"
   },
   {
-    id: "atk-hunt", name: "循迹扑杀", root: "", role: "攻击", fx: [],
-    category: "体技", body: ["奔袭"], type: "近身", cost: 2, tags: ["单体", "搭档追击"],
-    effect: "近身3伤。若上一合搭档的单体攻击实际打掉了本招最终目标的气血，改为5伤。反伤与灼伤不算。",
-    tip: "上一合主人打向敌人，却伤到了接招的灵兽。这一合狼追着那只灵兽扑，才有加伤。"
+    id: "atk-hunt", name: "循迹扑杀", category: "体技", body: ["奔袭"], root: "", cost: 2,
+    role: "攻击", action: "物理攻击", power: 50, type: "近身",
+    fx: [], tags: ["单体","搭档追击"],
+    effect: "近身。搭档上合用单攻直接伤到最终目标，威力提高50%。",
+    tip: "与追风分工。上合是谁被打穿，就追谁。改向可能拆掉加伤。"
   },
   {
-    id: "atk-wrestle", name: "缠斗", root: "", role: "攻击", fx: ["增益", "反制"],
-    category: "体技", body: ["缠绕"], type: "近身", cost: 2, tags: ["单体", "互攻", "护"],
-    effect: "近身2伤。若亮招时自己与原目标互相指向对方，且对方也用了单体近身攻击，自己立即得4护。",
-    tip: "料定对面会贴身交手，可以迎上去缠斗。即使搭档随后接走来招，你身上的护仍在。"
+    id: "atk-wrestle", name: "缠斗", category: "体技", body: ["缠绕"], root: "", cost: 2,
+    role: "攻击", action: "物理攻击", power: 30, type: "近身",
+    fx: ["增益","状态","反制"], tags: ["下合护","单体"],
+    effect: "近身。自己本合被近身攻击直接伤血，下合得60护。",
+    tip: "双方先受伤。下合可以利用这份护换气。"
   },
   {
-    id: "atk-sleeve", name: "袖里针", root: "", role: "攻击", fx: [],
-    category: "体技", body: ["灵巧"], type: "术", cost: 1, tags: ["单体", "上合闪避"],
-    effect: "对单个敌人造成1伤。若上一合自己用身法实际避开了至少一招，本合改为4伤。",
-    tip: "用错步闪过重斩后便可还手。若对手上合只顾吐纳，空走一步并不能蓄起针势。"
+    id: "atk-sleeve", name: "袖里针", category: "体技", body: ["灵巧"], root: "", cost: 1,
+    role: "攻击", action: "术法攻击", power: 30, type: "术",
+    fx: [], tags: ["单体","上合闪避"],
+    effect: "单体术。上合自己用身法实际避开至少一击，威力翻倍。",
+    tip: "潜身只给护，不算闪避。需先成功读中一次。"
   },
   {
-    id: "atk-quills", name: "落羽纷飞", root: "", role: "攻击", fx: ["反制"],
-    category: "体技", body: ["飞羽"], type: "术", cost: 2, tags: ["敌方全体", "克飞弹"],
-    effect: "敌方全体各受1伤。逐个查看亮招时的选择，使用五行飞弹的敌人改受3伤。飞羽不参与对撞。",
-    tip: "两名敌人准备同时发弹时，落羽能打中两人。它不拦截飞弹，要让搭档另行防备。"
+    id: "atk-quills", name: "落羽纷飞", category: "体技", body: ["飞羽"], root: "", cost: 2,
+    role: "攻击", action: "术法攻击", power: 20, type: "术",
+    fx: ["反制"], tags: ["敌方全体","克飞弹"],
+    effect: "范围术。逐人判断，对亮出飞弹者威力翻倍。",
+    tip: "看飞弹这一出招方式，与灵根无关。"
   },
   {
-    id: "atk-swoop", name: "掠背", root: "", role: "攻击", fx: ["反制"],
-    category: "体技", body: ["飞行"], type: "近身", cost: 3, tags: ["单体", "克集火"],
-    effect: "近身3伤。若敌方两名单位亮招时都用了单体攻击，且原目标同为你的搭档，改为6伤。",
-    tip: "猜到两人都想趁主人缺灵时动手，可以让主人固守，自己掠向其中一人的背后。"
+    id: "atk-swoop", name: "掠背", category: "体技", body: ["飞行"], root: "", cost: 3,
+    role: "攻击", action: "物理攻击", power: 60, type: "近身",
+    fx: ["反制"], tags: ["单体","克集火"],
+    effect: "近身。敌方两记单攻原目标都是搭档，威力提高50%。",
+    tip: "可以报复集火，不能替搭档挡伤。"
   },
   {
-    id: "atk-echo", name: "和鸣", root: "", role: "攻击", fx: ["增益"],
-    category: "体技", body: ["长鸣"], type: "术", cost: 2, tags: ["单体", "搭档飞弹", "护"],
-    effect: "对单个敌人造成3伤。若搭档亮招时使用五行飞弹，自己立即得2护。飞弹随后被抵消也不影响这层护。",
-    tip: "主人用水弹迎击火弹，雁可以一边借势自保，一边用和鸣打向另一个敌人。"
+    id: "atk-echo", name: "和鸣", category: "体技", body: ["长鸣"], root: "", cost: 2,
+    role: "攻击", action: "术法攻击", power: 45, type: "术",
+    fx: ["增益","状态"], tags: ["下合护","搭档飞弹","单体"],
+    effect: "单体术。搭档亮出飞弹，自己下合得30护。",
+    tip: "飞弹后来被挡下也可留护。"
   },
   {
-    id: "atk-undertow", name: "暗涌", root: "", role: "攻击", fx: [],
-    category: "体技", body: ["潜水"], type: "术", cost: 2, tags: ["单体", "借雾", "穿护"],
-    effect: "对单个敌人造成2伤。若准备时场上有雾，改为4伤且绕过护，不消耗目标的护。掩护仍可改向减伤。",
-    tip: "雾里敌人可能改用固守来挡近身招，暗涌能绕开这层护。等雾散了，穿护也会失效。"
+    id: "atk-undertow", name: "暗涌", category: "体技", body: ["潜水"], root: "", cost: 2,
+    role: "攻击", action: "术法攻击", power: 45, type: "术",
+    fx: [], tags: ["单体","借雾","穿护"],
+    effect: "单体术。开合有雾则穿护。",
+    tip: "雾中可以穿护，仍会被掩护和化诀减伤。"
   },
   {
-    id: "atk-mountain", name: "沉山撞", root: "", role: "攻击", fx: ["增益"],
-    category: "体技", body: ["甲壳"], type: "近身", cost: 4, tags: ["单体", "凝", "护"],
-    effect: "凝神近身一撞，造成7伤。若未被震断，自己在算伤前得2护。被震时本招的伤害与护一并取消。",
-    tip: "搭档能替你接走快刺时，再押上这4灵。若敌人还藏着断诀，改用不必凝神的撞甲更稳。"
+    id: "atk-mountain", name: "沉山撞", category: "体技", body: ["甲壳"], root: "", cost: 4,
+    role: "攻击", action: "物理攻击", power: 100, type: "近身",
+    fx: [], tags: ["凝神","单体"],
+    effect: "近身，凝神。受震时威力减半。",
+    tip: "重击需要凝神，搭档用定心可以保住威力。"
   },
   {
-    id: "atk-finish", name: "锁喉", root: "", role: "攻击", fx: [],
-    category: "体技", body: ["獠牙"], type: "近身", cost: 1, tags: ["单体", "追残"],
-    effect: "近身2伤。若最终目标在准备时只剩4点气血或更少，改为4伤。",
-    tip: "对手正好剩4血时，锁喉比撕咬多打关键的1伤。若有气血充足的搭档掩护，就难以得手。"
+    id: "atk-finish", name: "锁喉", category: "体技", body: ["獠牙"], root: "", cost: 1,
+    role: "攻击", action: "物理攻击", power: 30, type: "近身",
+    fx: [], tags: ["单体","追残"],
+    effect: "近身。最终目标开合气血不高于上限的25%，威力翻倍。",
+    tip: "撕咬打健康目标更强。临时改向能救低血者。"
   },
   {
-    id: "atk-lift", name: "掀帘爪", root: "", role: "攻击", fx: ["减益"],
-    category: "体技", body: ["利爪"], type: "近身", cost: 1, tags: ["单体", "削护", "拆援护"],
-    effect: "近身2伤。若最终目标本合从搭档的招式获得了护，接触时先削去其3护。只靠自己得护时不会削护。",
-    tip: "对方让水狼用托舟护主时，掀帘爪一招便能揭去3护。若主人自己守势，改用裂爪更合适。"
+    id: "atk-lift", name: "掀帘爪", category: "体技", body: ["利爪"], root: "", cost: 1,
+    role: "攻击", action: "物理攻击", power: 30, type: "近身",
+    fx: ["减益","反制"], tags: ["削护","单体","拆援护"],
+    effect: "近身。目标本合从搭档获得护，接触先削30护。",
+    tip: "针对代为加护，不克自己给自己的护。"
   },
   {
-    id: "atk-coil", name: "盘龙摆尾", root: "", role: "攻击", fx: ["增益", "反制"],
-    category: "体技", body: ["缠绕"], type: "近身", cost: 3, tags: ["单体", "克范围", "全队护"],
-    effect: "近身攻击一名敌人，造成3伤。若敌方亮招时有范围攻击，己方在场单位立即各得2护。两招范围攻击也只触发一次。",
-    tip: "对方要绕开掩护打两人时，蛇可以护住同伴顺势还击。敌人若改为单点强攻，便得不到护。"
+    id: "atk-coil", name: "盘龙摆尾", category: "体技", body: ["缠绕"], root: "", cost: 3,
+    role: "攻击", action: "物理攻击", power: 45, type: "近身",
+    fx: ["增益","状态","反制"], tags: ["下合护","应对范围","单体"],
+    effect: "近身单体。若敌方亮出范围攻击，己方下合各得30护。",
+    tip: "多道范围攻击也只触发一次。"
   }
 );
